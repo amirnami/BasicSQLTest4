@@ -99,4 +99,15 @@ WHERE
 but only for products whose inventory quantity (stock_quantity) is less than 50.
 */
 
+SELECT
+    P.product_name,
+    SUM(OD.quantity) AS TotalQuantitySold
+FROM
+    Products AS P
+INNER JOIN
+    OrderDetails AS OD ON P.product_id = OD.product_id
+WHERE
+    P.stock_quantity < 50 -- شرط فیلتر بر اساس موجودی (قبل از Group By)
+GROUP BY
+    P.product_name;
 
