@@ -14,6 +14,8 @@
 
   Tips 3) Do I want to perform calculations (such as SUM or COUNT) on one table, but group the results by a column from another table?  
   Example 3) To count the number of sales per product, you must join these two tables together.
+
+  General rule: For a successful JOIN, you must always match the PK column of one table with the corresponding FK column in the other table.
 */
 
 -- Examples
