@@ -31,3 +31,13 @@ INNER JOIN
     OrderDetails AS OD ON S.sale_id = OD.sale_id -- ارتباط فروش (سفارش) به جزئیات
 INNER JOIN 
     Products AS P ON OD.product_id = P.product_id; -- ارتباط جزئیات به محصول
+
+/*
+  NOTES FOR 2
+  Your query for linking customers to sales (using customer_id) was entirely correct. The main issue was with how the OrderDetails table was joined:
+  Incomplete join: You did not include the Products table in your query, even though the product_name column comes from that table.
+  Incorrect join condition: You attempted to join OrderDetails directly to Sales via product_id, but product_id does not exist in the Sales table (the main orders table).
+  Correct join: The OrderDetails table should:
+  Be joined to the Sales table using sale_id.
+  Be joined to the Products table using product_id.
+*/
