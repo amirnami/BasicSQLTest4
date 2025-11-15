@@ -93,3 +93,10 @@ LEFT JOIN
     Sales AS S ON C.customer_id = S.customer_id
 WHERE
     S.sale_id IS NULL; -- اگر sale_id متناظری در Sales نباشد، LEFT JOIN آن را NULL قرار می‌دهد
+
+/*
+  4) Write a query that displays the product name (product_name) and the total number of times that product was sold (sum of quantity from the OrderDetails table),
+but only for products whose inventory quantity (stock_quantity) is less than 50.
+*/
+
+
