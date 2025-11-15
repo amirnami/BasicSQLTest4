@@ -63,3 +63,33 @@ INNER JOIN
   Be joined to the Sales table using sale_id.
   Be joined to the Products table using product_id.
 */
+
+/*
+  3) List users who have made no purchases.
+*/
+
+-- Method 1) Using Subquery
+SELECT
+    customer_id,
+    first_name,
+    last_name,
+    email
+FROM
+    Customers
+WHERE
+    customer_id NOT IN (
+        SELECT DISTINCT customer_id FROM Sales
+    );
+
+-- Method 2) Using Left Join
+SELECT
+    C.customer_id,
+    C.first_name,
+    C.last_name,
+    C.email
+FROM
+    Customers AS C
+LEFT JOIN
+    Sales AS S ON C.customer_id = S.customer_id
+WHERE
+    S.sale_id IS NULL; -- اگر sale_id متناظری در Sales نباشد، LEFT JOIN آن را NULL قرار می‌دهد
