@@ -5,6 +5,15 @@
   Example: To join Customers with Products (as in Challenge 1), you cannot connect them directly—you must use intermediate tables:
       Customers→Sales→OrderDetails→Products
   Therefore, to display the customer name alongside the product name, you need all four tables.
+
+  Tips 1) Do I need columns from at least two different tables to answer the query?  
+  Example 1) To display the customer name and order amount, you need the columns first_name (from Customers) and total_amount (from Sales).  
+
+  Tips2) Do I want to filter based on a column that does not exist in my main table?  
+  Example 2) If you want to filter sales by the customer's country name, you must join the Sales table with the Customers table.  
+
+  Tips 3) Do I want to perform calculations (such as SUM or COUNT) on one table, but group the results by a column from another table?  
+  Example 3) To count the number of sales per product, you must join these two tables together.
 */
 
 -- Examples
