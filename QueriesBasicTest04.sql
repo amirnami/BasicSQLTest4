@@ -111,3 +111,11 @@ WHERE
 GROUP BY
     P.product_name;
 
+/*
+  5) Write a query that displays the customer's full name, order date (sale_date),
+    and total order amount (total_amount) for all orders made by customers whose country is 'USA'
+    and whose average total order amount (average total_amount) exceeds $50.
+
+NOTE FOR 5: You need to first calculate and filter the average sales per customer,
+            then join this result with the original orders of 'USA' customers. (Using a subquery in the FROM or WHERE clause is required.)
+*/
