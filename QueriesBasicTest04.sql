@@ -1,4 +1,15 @@
 /*
+  NOTES FOR JOIN
+  When chaining tables, always follow the shortest path to reach the required columns.
+  If you want to view information from A and C together, but A is not directly connected to C, you must also include the intermediate table B.
+  Example: To join Customers with Products (as in Challenge 1), you cannot connect them directly—you must use intermediate tables:
+      Customers→Sales→OrderDetails→Products
+  Therefore, to display the customer name alongside the product name, you need all four tables.
+*/
+
+-- Examples
+
+/*
   1) Write a query that displays the customer's full name (first_name and last_name) and the total sales amount (total_amount)
     for all orders where the payment status is 'Paid' and they have not yet been delivered (is_delivered is FALSE).
 */
