@@ -178,3 +178,9 @@ WHERE
   Tips 4) You cannot filter the overall AVG(total_amount) in the main query.
   First, you must calculate the average for each customer (using GROUP BY customer_id), then filter (using HAVING), and finally join the results back to the main query.
 */
+
+-- Several queries similar to query 5
+
+/*
+  6) Write a query that displays the product names (product_name) and unit prices (price) for all products that belong to categories whose total revenue (sum of subtotal in OrderDetails) exceeds $1000.
+*/
