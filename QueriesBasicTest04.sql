@@ -119,3 +119,35 @@ GROUP BY
 NOTE FOR 5: You need to first calculate and filter the average sales per customer,
             then join this result with the original orders of 'USA' customers. (Using a subquery in the FROM or WHERE clause is required.)
 */
+
+SELECT
+    C.first_name,
+    C.last_name,
+    S.sale_date,
+    S.total_amount
+FROM
+    Customers AS C
+INNER JOIN
+    Sales AS S ON C.customer_id = S.customer_id
+INNER JOIN (
+    -- ساب کوئری: یافتن customer_id هایی که میانگین فروششان بالای 50 است
+    SELECT
+        customer_id,
+        AVG(total_amount) AS avg_sales_amount
+    FROM
+        Sales
+    GROUP BY
+        customer_id
+    HAVING
+        AVG(total_amount) > 50
+) AS FilteredCustomers ON C.customer_id = FilteredCustomers.customer_id -- اتصال بر اساس customer_id
+WHERE
+    C.country = 'USA'; -- فیلتر نهایی بر اساس کشور
+/*
+  NOTS FOR 5
+  Tips1 ) In SQL, the JOIN clause must immediately follow the FROM clause or the previous JOIN. The WHERE clause always comes after all JOINs.
+  Tips 2) Since you want the information for each individual order (the date and amount of each order), you should not sum the total_amount.
+  Tips 3) GROUP BY sale_id is meaningless because sale_id is a primary key and groups each record individually.
+  Tips 4) You cannot filter the overall AVG(total_amount) in the main query.
+  First, you must calculate the average for each customer (using GROUP BY customer_id), then filter (using HAVING), and finally join the results back to the main query.
+*/
