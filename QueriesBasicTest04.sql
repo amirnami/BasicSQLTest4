@@ -121,6 +121,8 @@ NOTE FOR 5: You need to first calculate and filter the average sales per custome
 GOAL: The goal of the challenge was to find customers whose average total sales exceed $50, and then display all orders from these customers.
 */
 
+-- Solution 1 (INNER JOIN ANLONG SUB QUERY)
+
 SELECT
     C.first_name,
     C.last_name,
@@ -144,6 +146,56 @@ INNER JOIN (
 ) AS FilteredCustomers ON C.customer_id = FilteredCustomers.customer_id -- اتصال بر اساس customer_id
 WHERE
     C.country = 'USA'; -- فیلتر نهایی بر اساس کشور
+
+-- Solution 2 ( Window Finctions)
+
+SELECT
+    first_name,
+    last_name,
+    sale_date,
+    is_delivered
+FROM (
+    SELECT
+        C.first_name,
+        C.last_name,
+        S.sale_date,
+        S.is_delivered,
+        S.total_amount,
+        -- تابع پنجره‌ای: به هر سفارش یک رتبه (شماره سطر) در گروه مشتریان می‌دهد
+        ROW_NUMBER() OVER(PARTITION BY C.customer_id ORDER BY S.sale_date DESC) as rn
+    FROM
+        Customers AS C
+    INNER JOIN
+        Sales AS S ON C.customer_id = S.customer_id
+    WHERE
+        C.country = 'USA'
+        AND S.total_amount > 100
+) AS RankedSales
+WHERE
+    rn = 1; -- فقط رکورد با رتبه 1 (جدیدترین تاریخ) را انتخاب کنSELECT
+    first_name,
+    last_name,
+    sale_date,
+    is_delivered
+FROM (
+    SELECT
+        C.first_name,
+        C.last_name,
+        S.sale_date,
+        S.is_delivered,
+        S.total_amount,
+        -- تابع پنجره‌ای: به هر سفارش یک رتبه (شماره سطر) در گروه مشتریان می‌دهد
+        ROW_NUMBER() OVER(PARTITION BY C.customer_id ORDER BY S.sale_date DESC) as rn
+    FROM
+        Customers AS C
+    INNER JOIN
+        Sales AS S ON C.customer_id = S.customer_id
+    WHERE
+        C.country = 'USA'
+        AND S.total_amount > 100
+) AS RankedSales
+WHERE
+    rn = 1; -- فقط رکورد با رتبه 1 (جدیدترین تاریخ) را انتخاب کن
 
 /*
   My Wrong Query for 5
