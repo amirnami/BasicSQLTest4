@@ -236,3 +236,22 @@ WHERE
 /*
   6) Write a query that displays the product names (product_name) and unit prices (price) for all products that belong to categories whose total revenue (sum of subtotal in OrderDetails) exceeds $1000.
 */
+
+SELECT
+    P.product_name,
+    P.price
+FROM
+    Products AS P
+INNER JOIN (
+    -- ساب کوئری: یافتن نام دسته‌بندی‌هایی که مجموع درآمدشان بالای 1000 است
+    SELECT
+        P_sub.category
+    FROM
+        Products AS P_sub
+    INNER JOIN
+        OrderDetails AS OD ON P_sub.product_id = OD.product_id
+    GROUP BY
+        P_sub.category
+    HAVING
+        SUM(OD.subtotal) > 1000
+) AS HighRevenueCategories ON P.category = HighRevenueCategories.category;
