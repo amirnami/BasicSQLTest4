@@ -118,6 +118,7 @@ GROUP BY
 
 NOTE FOR 5: You need to first calculate and filter the average sales per customer,
             then join this result with the original orders of 'USA' customers. (Using a subquery in the FROM or WHERE clause is required.)
+GOAL: The goal of the challenge was to find customers whose average total sales exceed $50, and then display all orders from these customers.
 */
 
 SELECT
@@ -143,7 +144,33 @@ INNER JOIN (
 ) AS FilteredCustomers ON C.customer_id = FilteredCustomers.customer_id -- اتصال بر اساس customer_id
 WHERE
     C.country = 'USA'; -- فیلتر نهایی بر اساس کشور
+
 /*
+  My Wrong Query for 5
+    SELECT C.first_name, C.last_name, S.sale_date, SUM(S.total_amount)
+    FROM Customers AS C
+    WHERE C.country = 'USA'
+    INNER JOIN Sales AS S ON C.customer_id = S.customer_id
+    GROUP BY S.sale_id
+    HAVING AVG(total_amount) > 50
+
+    GOAL:
+    The goal of the challenge was to find customers whose average total sales exceed $50, and then display all orders from these customers.
+
+    Wrong 1) I tried to calculate and filter AVG(total_amount) directly in the main query: HAVING AVG(total_amount) > 50
+    Correct Way 1) : To calculate the average for each customer, you must first group by customer_id or first_name/last_name (GROUP BY), and then apply the filter (HAVING).
+
+    Wrong 2) I used SUM(S.total_amount) in the SELECT clause.
+    Correct Way 2) When you are looking to display details of individual orders (such as sale_date and total_amount for each order),
+                you should not apply an aggregate function (such as SUM or AVG) to total_amount.
+
+    Wrong 3) I used GROUP BY S.sale_id.
+    Correct Way 3) Although using sale_id as the primary key is logically correct, when you want to view all order records, you should not use GROUP BY.
+                    GROUP BY is intended for aggregating data (e.g., calculating averages).
+    Wrong 4) I aggregated the column S.total_amount using SUM in the SELECT statement.
+    Correct Way 4) If you do not GROUP BY the main query, you can select all columns related to the order (S.sale_date and S.total_amount) without aggregation to see the details of each order.
+    
+
   NOTS FOR 5
   Tips1 ) In SQL, the JOIN clause must immediately follow the FROM clause or the previous JOIN. The WHERE clause always comes after all JOINs.
   Tips 2) Since you want the information for each individual order (the date and amount of each order), you should not sum the total_amount.
