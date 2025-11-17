@@ -282,3 +282,28 @@ INNER JOIN (
 ) AS HighSpenders ON C.customer_id = HighSpenders.customer_id -- اتصال بر اساس customer_id
 WHERE
     C.registration_date > '2020-05-10'; -- فیلتر بر اساس تاریخ ثبت‌نام
+
+/*
+  Like 5 - 2) Write a query that displays the product name (product_name) and stock quantity (stock_quantity) for all products where:  
+              1. Their stock quantity is less than 25.  
+              2. The average number of units sold per sale (average quantity in OrderDetails) for that product is greater than 1.
+*/
+
+SELECT
+    P.product_name,
+    P.stock_quantity
+FROM
+    Products AS P
+INNER JOIN (
+    -- ساب کوئری: یافتن product_id هایی که متوسط فروش واحد آنها > 1 است
+    SELECT
+        product_id
+    FROM
+        OrderDetails
+    GROUP BY
+        product_id
+    HAVING
+        AVG(quantity) > 1 -- شرط تجمیعی مورد نیاز: متوسط تعداد واحد > 1
+) AS HighAvgSales ON P.product_id = HighAvgSales.product_id -- اتصال بر اساس شناسه محصول
+WHERE
+    P.stock_quantity < 25; -- شرط فیلتر موجودی: ساده و غیرتجمیعی
