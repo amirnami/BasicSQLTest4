@@ -234,7 +234,7 @@ WHERE
 -- Several queries similar to query 5
 
 /*
-  6) Write a query that displays the product names (product_name) and unit prices (price) for all products that belong to categories whose total revenue (sum of subtotal in OrderDetails) exceeds $1000.
+  Like 5 - 1) Write a query that displays the product names (product_name) and unit prices (price) for all products that belong to categories whose total revenue (sum of subtotal in OrderDetails) exceeds $1000.
 */
 
 SELECT
@@ -255,3 +255,11 @@ INNER JOIN (
     HAVING
         SUM(OD.subtotal) > 1000
 ) AS HighRevenueCategories ON P.category = HighRevenueCategories.category;
+
+/*
+  Like 5 - 2) Write a query that displays the full name of the customer (first_name and last_name) and the registration date (registration_date) for customers who:
+              a) Registered after the date '2023-10-01'.
+              b) Have a total order amount (sum of total_amount in Sales) exceeding $500.
+*/
+
+
