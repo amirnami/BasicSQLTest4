@@ -278,7 +278,7 @@ INNER JOIN (
     GROUP BY
         customer_id
     HAVING
-        SUM(total_amount) > 500
+        SUM(total_amount) > 100
 ) AS HighSpenders ON C.customer_id = HighSpenders.customer_id -- اتصال بر اساس customer_id
 WHERE
-    C.registration_date > '2023-10-01'; -- فیلتر بر اساس تاریخ ثبت‌نام
+    C.registration_date > '2020-05-10'; -- فیلتر بر اساس تاریخ ثبت‌نام
