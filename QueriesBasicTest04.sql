@@ -262,4 +262,23 @@ INNER JOIN (
               b) Have a total order amount (sum of total_amount in Sales) exceeding $500.
 */
 
-
+SELECT
+    C.first_name,
+    C.last_name,
+    C.registration_date
+FROM
+    Customers AS C
+INNER JOIN (
+    -- ساب کوئری: یافتن customer_id هایی که مجموع فروششان بالای 500 است
+    SELECT
+        customer_id,
+        SUM(total_amount) AS total_customer_spent
+    FROM
+        Sales
+    GROUP BY
+        customer_id
+    HAVING
+        SUM(total_amount) > 500
+) AS HighSpenders ON C.customer_id = HighSpenders.customer_id -- اتصال بر اساس customer_id
+WHERE
+    C.registration_date > '2023-10-01'; -- فیلتر بر اساس تاریخ ثبت‌نام
