@@ -57,12 +57,24 @@ WHERE product_id NOT IN ( SELECT DISTINCT product_id FROM orderdetails );
 
 -- Display all orders (sale_id and sale_date) placed by customers residing in the countries 'Canada' or 'Germany'.
 
+-- Solution 1
+
 SELECT
 	sale_id,
     sale_date
 FROM Sales
 WHERE
-	customer_id IN ( SELECT customer_id FROM Customers WHERE country = 'Canada' OR country = 'Germany' );
+	customer_id IN (SELECT customer_id FROM Customers WHERE country = 'Canada' OR country = 'Germany');
+
+-- Solution 2
+
+SELECT
+    sale_id,
+    sale_date
+FROM
+    Sales
+WHERE
+    customer_id IN (SELECT customer_id FROM Customers WHERE country IN ('Canada', 'Germany'));
 
 
 -- Correlated Subquery
