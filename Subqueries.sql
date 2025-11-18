@@ -21,3 +21,31 @@ SELECT
 FROM Sales
 WHERE
 	customer_id IN ( SELECT customer_id FROM Customers WHERE country = 'USA' );
+
+-- Display the names of products that have never been sold (i.e., their product_id does not appear in the OrderDetails table).
+
+SELECT
+	product_id,
+	product_name
+FROM Products
+WHERE product_id NOT IN ( SELECT DISTINCT product_id FROM orderdetails );
+
+-- Correlated Subquery
+
+-- Display the full names of customers (first_name, last_name) and the amount of their most recent order (total_amount).
+
+SELECT
+    C.first_name,
+    C.last_name,
+    (
+        -- ساب کوئری مرتبط: پیدا کردن total_amount برای آخرین سفارش
+        SELECT S.total_amount
+        FROM Sales AS S
+        WHERE S.customer_id = C.customer_id -- شرط ارتباط
+        ORDER BY S.sale_date DESC -- جدیدترین سفارش
+        LIMIT 1 -- فقط یک نتیجه را برگردان
+    ) AS latest_order_amount
+FROM
+    Customers AS C
+WHERE
+    C.customer_id IN (SELECT customer_id FROM Sales); -- فقط مشتریانی که خرید کرده‌اند
