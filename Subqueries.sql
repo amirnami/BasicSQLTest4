@@ -99,6 +99,27 @@ WHERE
 
 -- Display the names and prices of products whose prices are higher than the minimum price in the 'Accessories' category.
 
+-- Solution 1
+SELECT
+    product_name,
+    price
+FROM
+    Products
+WHERE
+    price > ANY (
+        -- ساب کوئری چند ردیفی: برگرداندن تمام قیمت‌های Accessories
+        SELECT price
+        FROM Products
+        WHERE category = 'Accessories'
+    );
+
+-- Solution 2
+
+SELECT
+	product_name,
+    price
+FROM Products
+WHERE price > (SELECT MIN(price) FROM products WHERE category='Accessories');
 
 
 -- Correlated Subquery
