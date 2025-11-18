@@ -49,3 +49,25 @@ FROM
     Customers AS C
 WHERE
     C.customer_id IN (SELECT customer_id FROM Sales); -- فقط مشتریانی که خرید کرده‌اند
+
+-- Display all orders (sale_id and sale_date) that were placed before the registration date of the customer 'Diana Prince'.
+-- First update the diana registration date
+UPDATE Customers
+SET registration_date = '2023-01-01'
+WHERE first_name = 'Diana' AND last_name = 'Prince';
+
+-- ANSWER
+SELECT
+	sale_id,
+    sale_date
+FROM Sales
+WHERE sale_date < ( SELECT registration_date FROM Customers WHERE first_name='Diana' AND last_name='Prince');
+
+/*
+	Display the product name (product_name) and stock quantity (stock_quantity) of products that:
+	- Are available (is_available = TRUE).
+	- Have a price lower than the price of the product 'Laptop Pro X'.
+*/
+
+
+
