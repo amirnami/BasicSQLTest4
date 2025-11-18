@@ -97,6 +97,9 @@ WHERE
         -- روش جایگزین برای MySQL: WHERE YEAR(S.sale_date) = 2024 AND MONTH(S.sale_date) = 11
     );
 
+-- Display the names and prices of products whose prices are higher than the minimum price in the 'Accessories' category.
+
+
 
 -- Correlated Subquery
 
