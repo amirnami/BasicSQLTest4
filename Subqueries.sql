@@ -76,6 +76,27 @@ FROM
 WHERE
     customer_id IN (SELECT customer_id FROM Customers WHERE country IN ('Canada', 'Germany'));
 
+-- Display the names of products (product_name) that had no sales in November 2024.
+
+SELECT
+    product_id,
+    product_name
+FROM
+    Products
+WHERE
+    product_id NOT IN (
+        SELECT
+            OD.product_id
+        FROM
+            OrderDetails AS OD
+        INNER JOIN
+            Sales AS S ON OD.sale_id = S.sale_id
+        WHERE
+            S.sale_date >= '2024-11-01'
+            AND S.sale_date < '2024-12-01'
+        -- روش جایگزین برای MySQL: WHERE YEAR(S.sale_date) = 2024 AND MONTH(S.sale_date) = 11
+    );
+
 
 -- Correlated Subquery
 
