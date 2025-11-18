@@ -69,5 +69,9 @@ WHERE sale_date < ( SELECT registration_date FROM Customers WHERE first_name='Di
 	- Have a price lower than the price of the product 'Laptop Pro X'.
 */
 
-
+SELECT
+	product_name,
+    stock_quantity
+FROM Products
+WHERE is_available = TRUE AND price < ( SELECT price FROM Products WHERE product_name = 'Laptop Pro X');
 
