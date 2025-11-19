@@ -141,3 +141,26 @@ FROM
     Customers AS C
 WHERE
     C.customer_id IN (SELECT customer_id FROM Sales); -- فقط مشتریانی که خرید کرده‌اند
+
+-- Display the full name of customers (first_name, last_name) and the total order amount (total_amount) for the most recent (by date) order of each customer.
+-- Note: For each customer in the outer query, the subquery must find the maximum order date for that specific customer.
+
+SELECT
+    C.first_name,
+    C.last_name,
+    S.sale_date,
+    S.total_amount
+FROM
+    Sales AS S
+INNER JOIN
+    Customers AS C ON S.customer_id = C.customer_id
+WHERE
+    S.sale_date = (
+        -- ساب کوئری مرتبط: پیدا کردن آخرین تاریخ سفارش برای هر مشتری
+        SELECT
+            MAX(sale_date)
+        FROM
+            Sales AS S_Inner
+        WHERE
+            S_Inner.customer_id = S.customer_id -- ارتباط دهنده: برای هر مشتری در کوئری بیرونی، آخرین تاریخ را در Sales بررسی کن
+    );
