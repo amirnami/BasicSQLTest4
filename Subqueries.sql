@@ -203,3 +203,21 @@ WHERE
         WHERE
             S.customer_id = C.customer_id -- ارتباط دهنده: شمارش سفارشات برای این مشتری خاص
     );
+
+-- Display products whose prices are higher than the average price in their own category.
+
+SELECT
+    product_name,
+    category,
+    price
+FROM
+    Products AS P_Outer -- کوئری بیرونی
+WHERE
+    price > (
+        SELECT
+            AVG(price)
+        FROM
+            Products AS P_Inner
+        WHERE
+            P_Inner.category = P_Outer.category -- شرط ارتباط: برای هر محصول بیرونی، میانگین دسته‌بندی خودش را محاسبه کن
+    );
