@@ -164,3 +164,42 @@ WHERE
         WHERE
             S_Inner.customer_id = S.customer_id -- ارتباط دهنده: برای هر مشتری در کوئری بیرونی، آخرین تاریخ را در Sales بررسی کن
     );
+
+-- Display the product name and price of all products whose price is higher than the average price of all products in their respective category.
+-- Note: For each product in the outer query, the subquery must calculate the average price of the product's specific category.
+
+SELECT
+    product_name,
+    category,
+    price
+FROM
+    Products AS P_Outer
+WHERE
+    price > (
+        -- ساب کوئری مرتبط: محاسبه میانگین قیمت برای دسته‌بندی محصول بیرونی
+        SELECT
+            AVG(price)
+        FROM
+            Products AS P_Inner
+        WHERE
+            P_Inner.category = P_Outer.category -- ارتباط دهنده: فقط محصولات هم‌دسته‌بندی را محاسبه کن
+    );
+
+-- Display the full names of customers who have placed only one order in the Sales table.
+-- Note: The subquery must count the number of orders for the customer in the outer query.
+
+SELECT
+    first_name,
+    last_name
+FROM
+    Customers AS C
+WHERE
+    1 = (
+        -- ساب کوئری مرتبط: شمارش تعداد سفارشات مشتری خاص
+        SELECT
+            COUNT(sale_id)
+        FROM
+            Sales AS S
+        WHERE
+            S.customer_id = C.customer_id -- ارتباط دهنده: شمارش سفارشات برای این مشتری خاص
+    );
